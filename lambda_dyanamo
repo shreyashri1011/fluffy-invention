@@ -1,0 +1,20 @@
+import boto3
+
+dynamodb=boto3.resourve("dynamodb")
+table=dynamodb.Table("Results")
+
+def lambda_handler(event,context):
+  usn=event["USN"]
+  name=event["name"]
+  marks=int(event["marks"])
+  result="PASS" if marks >=40 else "FAIL"
+  table.put_item(Item={
+    "USN" : usn,
+    "Name" : name,
+    "Marks" : marks,
+    "Result" : result
+  })
+  return {
+      "statusCode":200,
+      "body" :f"Stored {us} : {marks} marks -> {result}"
+  }
