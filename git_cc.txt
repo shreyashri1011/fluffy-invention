@@ -1,0 +1,52 @@
+## git version control 
+git config --global user.name "shreya"
+git config --global user.email "shreyashriphatak@gmail.com"
+git config --global init.defaultBranch main
+
+cd ~
+git init --bare remote.git
+
+mkdir cia-git
+cd cia-git
+git init
+echo "# CIA Git" > README.md
+git add README.md
+git commit -m "First commit"
+echo "print('Hello')" > app.py
+git add app.py
+git commit -m "Second commit"
+git log --oneline
+
+git remote add origin ~/remote.git
+git push -u origin main
+cd ~
+git clone ~/remote.git copy
+
+cd ~/copy
+echo "teammate line" >> README.md
+git commit -am "Commit from copy"
+git push 
+cd ~/cia-git
+git fetch
+git pull
+cat README.md
+
+git branch test
+git checkout test
+echo "test file" > test.txt
+git add test.txt
+git commit -m "Added test.txt"
+git checkout main
+ls
+
+echo "wrong line" >> app.py
+git commit -am "Wrong commit"
+git log --oneline
+git reset --hard HEAD~1
+git log --oneline
+git branch -d test
+git branch -D test
+git branch
+
+cd ~
+rm -rf cia-git copy remote.git
