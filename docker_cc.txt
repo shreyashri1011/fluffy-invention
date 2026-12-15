@@ -1,0 +1,41 @@
+# Docker FILEEEEE 
+
+mkdir ~/hello-app
+cd ~/hello-app
+
+notepad app.py  
+from http.server import BaseHTTPRequestHandler, HTTPServer
+class Hello(BaseHTTPRequestHandler):
+  def do_GET(self):
+    self.send_response(200)
+    self.send_header("Content-Type","text/plain")
+    self.end_headers()
+    self.wfile.write(b"Hello From Docker - 1BG24CS156")
+HTTPServer(("0.0.0.0" , 8080) , Hello).serve_forever()
+
+notepad Dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY app.py
+EXPOSE 8080
+CMD ["python","app.py"]
+
+ls
+cat Dockerfile
+
+docker build -t hello-1bg24cs156:1.0 .
+
+docker run -d --name hello -p 8080:8080 hello-1bg24cs156:1.0
+
+start http://localhost:8080
+
+docker images
+docker ps
+
+docker stop hello
+docker -rm hello
+docker ps -a
+
+  
+
+  
