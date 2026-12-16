@@ -1,0 +1,24 @@
+## PErsistent and non Persistent
+
+sudo service apache2 start
+ifconfig
+sudo ip addr add 172.16.10.1/16 dev enp0s
+sudo nano /etc/apache2/apache2.conf [ keepalive on , maxrequestlimit 0]
+cd /var/www/html
+gedit file_name.html
+[ <!DOCTYPE html>
+<html>
+<body>
+<h2> image gallery </h2>
+<img src="1.jpeg" style="width:304px; height:500px;">
+</body>
+</html> ]
+
+browser : about:config 
+search : persistent [ toggle boolean to False for Non persistent True for Persistent ] 
+[ change the max number thing to 0 for Non persistent and 2 for persistent ]
+
+172.16.10.1/file_name.html
+
+wireshark capture the packets and find the time difference between the first and the last image in both the scenarios. 
+
